@@ -1,0 +1,31 @@
+{
+  "name": "@aiddrop/chain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AidDrop's own QoreChain helpers: signed texts, addresses, the QoreX signing call, and the agent's chain actions, built on QoreChain's official kits.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node/index.d.ts",
+      "import": "./dist/node/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test --test-reporter=spec --import tsx test/*.test.ts"
+  },
+  "dependencies": {
+    "@qorechain/qoresign": "0.2.0",
+    "@qorechain/sdk": "0.14.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.3"
+  }
+}

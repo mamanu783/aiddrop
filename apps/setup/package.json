@@ -1,0 +1,23 @@
+{
+  "name": "setup",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AidDrop's setup tool: makes the agent's keys and the payer account, links the agent key to the payer account and opens the agent's window.",
+  "scripts": {
+    "start": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-reporter=spec --import tsx test/*.test.ts"
+  },
+  "dependencies": {
+    "@aiddrop/chain": "workspace:*",
+    "@cosmjs/stargate": "0.39.0",
+    "@qorechain/sdk": "0.14.0",
+    "viem": "~2.53.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.5",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.3"
+  }
+}

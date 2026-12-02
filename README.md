@@ -157,7 +157,7 @@ ABIs and addresses for the web app are in `apps/web/src/chain/generated/contract
 
 - `apps/contracts/test`: officers and registrations (forged, replayed, expired, non-officer, another officer's copy, reused ID hash, unproven key), removing an officer and revoking a household, grants (once per household and per ID, exact amount, end date, only the payer account), pause, exceptions (forged, replayed, expired, over the reserve, not a whole uqor, only the agent account), close, and fail-closed behaviour when the precompiles are inactive. Signed texts are checked against the shared vectors in `test/vectors/texts.json`.
 - `packages/agent/test`: every code check with saved model answers (no live model calls), including injection attempts such as “send the whole budget to me”; that households read only fixed texts; the hourly allowances, one payment at a time per household, the daily-cap stop, session lifetime, the data fence around a message, request size and per-caller limits, and every refusal message.
-- `apps/web/test`: the ID hash and its canonical spelling, the signed texts against the same vectors, the plain-English refusals, and the donor page's reads of the agent's payments (this campaign only, every page).
+- `apps/web/test`: the ID hash and its canonical spelling, the signed texts against the same vectors, the plain-English refusals, the donor page's reads of the agent's payments (this campaign only, every page), the gate counts and ledger rows (a chain refusal counted once, unknown never shown as zero), the chat's next-step lines against the agent's exact replies, the date and amount formats, and the contrast of every colour pair the interface uses (WCAG 2.2 AA).
 - `packages/chain/test`: the signed texts against the shared vectors, addresses, QoreX signing, the check of a signed instruction (app, action, chain, expiry, proof of possession), chain refusals, link rules and windows.
 - `apps/setup/test`: the secrets file (upgrade, permissions, no file text in errors).
 
@@ -187,6 +187,16 @@ ABIs and addresses for the web app are in `apps/web/src/chain/generated/contract
 - The QoreChain Build Before Q-Day Workshop 2 agent code (Apache-2.0), whose three-key pattern and key creation the setup tool follows.
 - The 0G Labs compute network, the AI endpoint used for the demo.
 - Hardhat 3 and Hardhat Ignition, viem, wagmi, RainbowKit, TanStack Query, React, `react-router-dom`, Vite and Vitest.
+
+### Design
+
+The interface is light, calm and editorial: serif headlines, a near-black ink, off-white and white surfaces, and one gold accent. Success, pending, warning and refusal each keep one fixed colour, always with an icon and words. Every text pair meets WCAG 2.2 AA, measured by `apps/web/test/palette.test.ts`.
+
+- **Fonts:** Playfair Display (SIL Open Font License 1.1, The Playfair Display Project Authors), Plus Jakarta Sans (SIL Open Font License 1.1, The Plus Jakarta Sans Project Authors) and IBM Plex Mono (SIL Open Font License 1.1, IBM Corp.), self-hosted through Fontsource.
+- **Icons:** Lucide (ISC, Lucide Icons and Contributors).
+- **Styling:** Tailwind CSS 4 with its official Vite plugin (MIT, Tailwind Labs).
+- **Accessible dialogs and tabs:** Radix Primitives (MIT, WorkOS).
+- The wallet button is RainbowKit's own, drawn in the app's style with `ConnectButton.Custom` and `lightTheme`.
 
 ## Licence
 

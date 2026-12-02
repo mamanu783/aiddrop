@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* Design tokens. Colours mirror src/ui/palette.ts (a test keeps them in step). */
+@theme {
+  --color-page: #F5F4F0;
+  --color-surface: #FFFFFF;
+  --color-sunken: #EFEDE6;
+  --color-ink: #1F1F1E;
+  --color-ink-muted: #575652;
+  --color-hairline: #E2E0D8;
+  --color-control: #858279;
+  --color-gold: #F9D367;
+  --color-gold-hover: #F4C84A;
+  --color-gold-soft: #FCF3D6;
+  --color-gold-line: #9C7A1E;
+  --color-paid: #17693D;
+  --color-paid-fill: #2E7D4F;
+  --color-paid-soft: #E6F1EA;
+  --color-pending: #8A5300;
+  --color-pending-soft: #FBEFD9;
+  --color-refused: #A8261E;
+  --color-refused-soft: #F9E9E7;
+
+  --font-serif: "Playfair Display Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
+  --radius-control: 0.75rem;
+
+  --shadow-card: 0 10px 30px -10px rgba(31, 31, 30, 0.06);
+  --shadow-overlay: 0 18px 40px -12px rgba(31, 31, 30, 0.22);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-ink :focus-visible,
+  .on-ink:focus-visible {
+    outline-color: var(--color-gold);
+  }
+  code,
+  .font-mono {
+    font-variant-ligatures: none;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes travel {
+  from {
+    offset-distance: 0%;
+    opacity: 1;
+  }
+  to {
+    offset-distance: var(--travel-to, 100%);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 200ms var(--ease-out-soft) both;
+}
+.animate-row-in {
+  animation: row-in 200ms var(--ease-out-soft) both;
+}
+.skeleton {
+  background: var(--color-sunken);
+  border-radius: 0.5rem;
+  animation: pulse-soft 1.6s ease-in-out infinite;
+}
+
+/* Motion only where it carries information; none at all for people who ask for less. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .travel-dot {
+    display: none;
+  }
+}

@@ -1,0 +1,19 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/
+coverage/
+artifacts/
+cache/
+typechain-types/
+.vercel/
+*.log
+.DS_Store
+Thumbs.db
+
+# Key and secret files that must never be committed
+*.pem
+*.key
+agent-secrets*.json

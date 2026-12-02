@@ -1,0 +1,65 @@
+{
+  "app": "aiddrop-v1",
+  "evmChainId": "9800",
+  "cosmosChainId": "qorechain-diana",
+  "vectors": [
+    {
+      "name": "registration",
+      "action": "register",
+      "contract": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "fields": {
+        "officer": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "household": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "idHash": "0x8f2a559490d4b79e6b2e5a6f6a1d4c7e3b9d0c1a2b3c4d5e6f708192a3b4c5d6",
+        "nonce": "1",
+        "expiry": "1798761599"
+      },
+      "expected": "aiddrop-v1|register|9800|0x5fbdb2315678afecb367f032d93f642f64180aa3|0x90f79bf6eb2c4f870365e785982e1f101e93b906|0x70997970c51812dc3a010c7d01b50e0d17dc79c8|0x8f2a559490d4b79e6b2e5a6f6a1d4c7e3b9d0c1a2b3c4d5e6f708192a3b4c5d6|1|1798761599"
+    },
+    {
+      "name": "exception",
+      "action": "exception",
+      "contract": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "fields": {
+        "household": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "amount": "25000000000000000000",
+        "nonce": "1795990000123",
+        "expiry": "1798761599"
+      },
+      "expected": "aiddrop-v1|exception|9800|0xe7f1725e7734ce288f8367e1bb143e90bb3f0512|0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc|25000000000000000000|1795990000123|1798761599"
+    },
+    {
+      "name": "pause",
+      "action": "pause",
+      "contract": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "fields": {
+        "paused": "1",
+        "nonce": "7",
+        "expiry": "1798761599"
+      },
+      "expected": "aiddrop-v1|pause|9800|0xe7f1725e7734ce288f8367e1bb143e90bb3f0512|1|7|1798761599"
+    },
+    {
+      "name": "resume",
+      "action": "pause",
+      "contract": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "fields": {
+        "paused": "0",
+        "nonce": "8",
+        "expiry": "1798761599"
+      },
+      "expected": "aiddrop-v1|pause|9800|0xe7f1725e7734ce288f8367e1bb143e90bb3f0512|0|8|1798761599"
+    },
+    {
+      "name": "session",
+      "action": "session",
+      "contract": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "fields": {
+        "household": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "nonce": "4242",
+        "expiry": "1798761599"
+      },
+      "expected": "aiddrop-v1|session|9800|0xe7f1725e7734ce288f8367e1bb143e90bb3f0512|0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc|4242|1798761599"
+    }
+  ]
+}
